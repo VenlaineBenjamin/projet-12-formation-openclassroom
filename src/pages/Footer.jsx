@@ -62,8 +62,7 @@ export default function Footer() {
             {/* Footer Disclaimer */}
             <div className="flex items-center justify-center bg-black">
                 <p className="text-sm text-gray-200">
-                    Benjamin Verlaine - © {new Date().getFullYear()} - version
-                    alpha 1.3.4 -{" "}
+                    Benjamin Verlaine - © {new Date().getFullYear()}{" "}
                     <a
                         className="text-blue-500"
                         target="_blank"

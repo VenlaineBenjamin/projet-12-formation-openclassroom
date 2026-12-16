@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import myPhoto from "../images/moi-au-bord-du-lac.webp";
 
 export default function About() {
@@ -31,6 +32,22 @@ export default function About() {
                     aria-hidden="true"
                 />
             </blockquote>
+
+            {/* Boutons d'appel à l'action */}
+            <div className="flex flex-col items-center gap-4 sm:flex-row">
+                <Link
+                    to="/project"
+                    className="btn bg-complementary text-white border-complementary hover:bg-complementary/80"
+                >
+                    {t("cta-projects")}
+                </Link>
+                <Link
+                    to="/contact"
+                    className="btn btn-outline border-complementary text-complementary hover:bg-complementary hover:text-white"
+                >
+                    {t("cta-contact")}
+                </Link>
+            </div>
         </main>
     );
 }

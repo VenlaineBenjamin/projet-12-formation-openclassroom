@@ -18,7 +18,12 @@ export default function BurgerMenu() {
 
     // Function to close the modal
     const handleModalClose = () => {
-        document.getElementById("my_modal_3").close();
+        const modal = document.getElementById("my_modal_3");
+        if (modal) {
+            modal.style.visibility = "hidden";
+            modal.close();
+            modal.style.visibility = "";
+        }
     };
 
     // Define navigation links
@@ -111,7 +116,7 @@ export default function BurgerMenu() {
             </dialog>
 
             {/* Desktop Navigation */}
-            <nav className="justify-end hidden gap-4 mr-4 xl:flex font-nav">
+            <nav className="justify-end hidden gap-4 mr-4 lg:flex font-nav">
                 {navLinks.map(({ path, label }) => (
                     <NavLink key={path} to={path} className={navLinkClass}>
                         {label}

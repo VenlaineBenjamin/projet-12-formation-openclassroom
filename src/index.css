@@ -69,3 +69,7 @@ header {
         background-position: 0% 50%;
     }
 }
+dialog.modal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
+}

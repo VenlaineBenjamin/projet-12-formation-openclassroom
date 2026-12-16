@@ -11,7 +11,7 @@ import {
     SiVite,
 } from "react-icons/si";
 
-export default function About() {
+export default function Skills() {
     // Extracting the translation function for multi-language support
     const { t } = useTranslation();
 
@@ -151,6 +151,9 @@ export default function About() {
                                         }
                                     >
                                         {skill.icon}
+                                        <span className="text-sm font-semibold">
+                                            {skill.name}
+                                        </span>
                                     </div>
                                 </div>
                             ))}

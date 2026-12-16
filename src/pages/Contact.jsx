@@ -1,4 +1,4 @@
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaUser } from "react-icons/fa";
@@ -42,10 +42,10 @@ export default function Contact() {
                 "service_amluzkd",
                 "template_208t9oe",
                 e.target,
-                "iVpu2L8mWJtcBTuZM"
+                "iVpu2L8mWJtcBTuZM",
             );
             console.log("Response:", response);
-            setStatusMessage(t(""));
+            setStatusMessage(t("form-message-sent"));
             setIsSuccess(true);
             setFormData({ name: "", email: "", message: "" });
             // Scroll to top of form after submission

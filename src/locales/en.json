@@ -3,7 +3,7 @@
     "my-name": "Benjamin Verlaine",
     "title": "{ Web developer || front-end }",
     "welcome": "Welcome to my portfolio",
-    "welcome-project": "find my old projects here",
+    "welcome-project": "Discover my projects",
     "welcome-skills": "Find my different skills here",
     "menu-project": "Projects",
     "menu-skills": "Skills",
@@ -25,7 +25,7 @@
     "form-submit": "Send",
     "form-invalid-email": "Invalid email address",
     "form-message-error": "Error sending the message",
-    "form-message-sent": "Message send",
+    "form-message-sent": "Message sent",
     "card-booki": "homepage of a travel agency.",
     "card-kasa": "Real estate rental web application.",
     "card-nina": "A photographer's showcase website.",
@@ -42,5 +42,8 @@
     "aria-menu-close": "Close navigation menu",
     "aria-menu-modal": "Navigation menu",
     "aria-btn-pdf": "download Curriculum Vitae (PDF format, about 200 Ko)",
-    "link-github": "Link to GitHub repository of the portfolio"
+    "link-github": "Link to GitHub repository of the portfolio",
+    "cta-projects": "See my projects",
+    "cta-contact": "Contact me",
+    "filter-all": "All"
 }

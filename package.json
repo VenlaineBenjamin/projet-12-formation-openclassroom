@@ -12,7 +12,6 @@
     "dependencies": {
         "@emailjs/browser": "^4.4.1",
         "autoprefixer": "^10.4.20",
-        "emailjs-com": "^3.2.0",
         "i18next": "^23.16.4",
         "pdfjs-dist": "^4.8.69",
         "postcss": "^8.4.49",

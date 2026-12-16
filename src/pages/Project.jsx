@@ -12,7 +12,26 @@ import imgOhmyfood from "../images/Capture-ohmyfood.webp";
 export default function Project() {
     const { t } = useTranslation();
     const [selectedProject, setSelectedProject] = useState(null);
+    const [activeFilter, setActiveFilter] = useState("all");
     const modalRef = useRef(null);
+
+    // Filtres par technologie
+    const filters = [
+        { id: "all", label: t("filter-all") },
+        { id: "react", label: "React" },
+        { id: "html-css", label: "HTML / CSS" },
+        { id: "sass", label: "SASS" },
+    ];
+
+    const matchesFilter = (project, filter) => {
+        if (filter === "all") return true;
+        const names = project.technologies.map((tech) => tech.name);
+        if (filter === "react") return names.includes("React");
+        if (filter === "html-css")
+            return names.includes("HTML") || names.includes("CSS");
+        if (filter === "sass") return names.includes("SASS");
+        return true;
+    };
 
     // Projects data array
     const projects = [
@@ -77,6 +96,10 @@ export default function Project() {
         },
     ];
 
+    const filteredProjects = projects.filter((project) =>
+        matchesFilter(project, activeFilter),
+    );
+
     // Opens the modal with the selected project details
     const openModal = (project) => {
         setSelectedProject(project);
@@ -107,9 +130,28 @@ export default function Project() {
                 {t("welcome-project")}
             </h2>
 
+            {/* Filtres par technologie */}
+            <div className="flex flex-wrap justify-center gap-2 px-4">
+                {filters.map((filter) => (
+                    <button
+                        key={filter.id}
+                        type="button"
+                        onClick={() => setActiveFilter(filter.id)}
+                        className={`btn btn-sm ${
+                            activeFilter === filter.id
+                                ? "bg-complementary text-white border-complementary hover:bg-complementary/80"
+                                : "btn-outline border-complementary text-complementary hover:bg-complementary hover:text-white"
+                        }`}
+                        aria-pressed={activeFilter === filter.id}
+                    >
+                        {filter.label}
+                    </button>
+                ))}
+            </div>
+
             {/* Responsive grid layout for project cards */}
             <div className="grid w-full gap-4 px-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:px-8">
-                {projects.map((project) => (
+                {filteredProjects.map((project) => (
                     <ProjectCard
                         key={project.title}
                         imgSrc={project.imgSrc}
@@ -205,7 +247,7 @@ export default function Project() {
                                                 {tech.name}
                                             </span>
                                         </div>
-                                    )
+                                    ),
                                 )}
                             </div>
                         </>
