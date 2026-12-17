@@ -36,5 +36,9 @@
         "tailwindcss-animate": "^1.0.7",
         "tailwindcss-animated": "^1.1.2",
         "vite": "^5.4.10"
+    },
+    "allowScripts": {
+        "@swc/core@1.9.2": true,
+        "esbuild@0.21.5": true
     }
 }

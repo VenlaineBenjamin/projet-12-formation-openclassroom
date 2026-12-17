@@ -1,28 +1,19 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GrDocumentPdf } from "react-icons/gr";
-import pdfCV from "../../public/Mon-nouveau-CV.pdf?url";
+
+// Le CV est dans public/ : il est servi à la racine du site,
+// on le référence par son URL, sans l'importer (Vite ne permet
+// pas d'importer les fichiers du dossier public).
+const pdfCV = "/Mon-nouveau-CV.pdf";
 
 export default function PdfDownloadButton() {
     const { t } = useTranslation();
-    const [error, setError] = useState(null);
-
-    const handleDownload = (e) => {
-        if (!pdfCV) {
-            setError("Le fichier PDF est indisponible pour le moment.");
-            e.preventDefault(); // Prevent the download if no PDF
-            return false;
-        }
-        setError(null); // Reset error if file is available
-        return true;
-    };
 
     return (
         <>
             <a
                 href={pdfCV}
                 download="cv-benjamin-verlaine"
-                onClick={handleDownload}
                 aria-label={t("aria-btn-pdf")} // Accessible label for screen readers
                 aria-describedby="cv-description"
                 title={t("aria-btn-pdf")}
@@ -35,17 +26,6 @@ export default function PdfDownloadButton() {
                 <span>Curriculum Vitae</span>
                 <GrDocumentPdf className="ml-2" size={20} aria-hidden="true" />
             </a>
-
-            {/* Display error message if the file is not available */}
-            {error && (
-                <p
-                    className="mt-2 text-red-500"
-                    role="alert"
-                    aria-live="assertive"
-                >
-                    {error}
-                </p>
-            )}
         </>
     );
 }
