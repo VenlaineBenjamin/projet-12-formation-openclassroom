@@ -9,11 +9,22 @@ export default function BurgerMenu() {
     const { t } = useTranslation();
 
     // Utility function to apply dynamic classes to navigation links
+    //
+    // Correctif du 18 décembre 2026 (vérification en ligne) : le survol
+    // d'un lien non actif mettait un fond orange à 25 % d'opacité
+    // (hover:bg-complementary/25) — le fond devenait pêche très clair en
+    // clair alors que le texte restait blanc, et brun sombre en sombre
+    // alors que le texte restait sombre : le libellé devenait presque
+    // invisible dans les deux modes. Maintenant, le survol utilise la
+    // classe .nav-link-hover (index.css) : fond d'accent plein et texte
+    // assorti dans chaque thème (clair #b94a12 + blanc, 5,2:1 ; sombre
+    // #f59a5c + #2b1608, 7,9:1). Le bouton de la page active et le bouton
+    // « CURRICULUM VITAE » ne changent pas.
     const navLinkClass = ({ isActive }) =>
         `btn btn-neutral uppercase text-center ${
             isActive
                 ? "bg-complementary font-bold hover:bg-complementary"
-                : "hover:bg-complementary/25"
+                : "nav-link-hover"
         }`;
 
     // Function to close the modal
@@ -57,10 +68,19 @@ export default function BurgerMenu() {
 
     return (
         <div className="my-auto">
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Button.
+                Correctif du 18 décembre 2026 (vérification en ligne) :
+                l'icône était toujours blanche (text-white) : invisible
+                sur fond clair, car le bouton est en position fixe et
+                flotte au-dessus de la page crème quand on fait défiler.
+                Maintenant, la classe .burger-btn (index.css) : icône
+                noire en mode clair (#1e2e3e), crème en mode sombre
+                (#f7ead9), sur une pastille claire en clair / sombre en
+                sombre, pour rester visible aussi bien sur l'en-tête
+                bleu que sur la page. */}
             <div className="lg:hidden">
                 <button
-                    className="fixed text-white top-8 right-8"
+                    className="fixed top-8 right-8 burger-btn"
                     onClick={() =>
                         document.getElementById("my_modal_3").showModal()
                     }

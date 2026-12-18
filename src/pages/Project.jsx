@@ -235,12 +235,32 @@ export default function Project() {
                             <div className="flex flex-wrap justify-center gap-4">
                                 {selectedProject.technologies.map(
                                     (tech, index) => (
+                                        // Correctif du 18 décembre 2026
+                                        // (vérification en ligne) : avant,
+                                        // l'icône ET le nom étaient en
+                                        // couleur de la technologie —
+                                        // le nom « JavaScript » en jaune
+                                        // vif ou « React » en bleu ciel
+                                        // clair était illisible sur le
+                                        // fond de la fenêtre, en clair
+                                        // comme en sombre (même défaut
+                                        // que sur les tuiles Compétences
+                                        // et les pastilles des cartes).
+                                        // Maintenant, seule l'icône garde
+                                        // sa couleur de marque ; le nom
+                                        // utilise la couleur de texte du
+                                        // thème, lisible dans les deux
+                                        // modes.
                                         <div
                                             key={index}
                                             className="flex flex-col items-center"
-                                            style={{ color: tech.color }}
                                         >
-                                            <div className="text-4xl">
+                                            <div
+                                                className="text-4xl"
+                                                style={{
+                                                    color: tech.color,
+                                                }}
+                                            >
                                                 {tech.icon}
                                             </div>
                                             <span className="text-sm font-semibold">

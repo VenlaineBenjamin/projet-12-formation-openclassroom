@@ -51,8 +51,20 @@
     --social-heading: #1e2e3e;
 }
 
-/* Variante sombre chaude (brun, pas noir) — suit le thème daisyUI « synthwave » */
-[data-theme="synthwave"] {
+/* Variante sombre chaude (brun, pas noir) — suit le thème daisyUI « synthwave ».
+   ATTENTION (correctif du 18 décembre 2026, vérification en ligne) : le
+   bouton de bascule du thème (ThemeSwitch.jsx) est un input
+   .theme-controller daisyUI, qui NE met PAS d'attribut data-theme sur
+   <html> : daisyUI v4 applique le thème sombre avec
+   :root:has(input.theme-controller[value="synthwave"]:checked)
+   (vérifié dans le CSS déployé). Le sélecteur [data-theme="synthwave"]
+   seul ne correspond donc JAMAIS — c'est pour ça que le pied de page
+   restait crème en mode sombre et que la lune du bouton de thème
+   restait blanche. Le double sélecteur ci-dessous couvre les deux
+   mécanismes : il faut le reprendre tel quel pour chaque règle sombre
+   de ce fichier. */
+[data-theme="synthwave"],
+:root:has(input.theme-controller[value="synthwave"]:checked) {
     color-scheme: dark;
     --bg: #201914;
     --surface: #2b211a;
@@ -176,7 +188,8 @@ header {
         background-size: 300% 300%;
     }
 
-    [data-theme="synthwave"] .gradient {
+    [data-theme="synthwave"] .gradient,
+    :root:has(input.theme-controller[value="synthwave"]:checked) .gradient {
         background: linear-gradient(
             92deg,
             #8ec9f2 0%,
@@ -227,7 +240,8 @@ header {
         linear-gradient(180deg, #eef6fd 0%, #fdf8f1 74%);
 }
 
-[data-theme="synthwave"] .hero-wash {
+[data-theme="synthwave"] .hero-wash,
+:root:has(input.theme-controller[value="synthwave"]:checked) .hero-wash {
     background:
         radial-gradient(
             560px 340px at 88% 8%,
@@ -414,33 +428,155 @@ footer[class*="from-slate-800"] {
 /* Barre du bas : brun profond à bordure orange, texte crème,
    lien orange clair. En mode clair, elle garde ses classes
    Tailwind (bg-black, text-gray-200, text-blue-500). */
-[data-theme="synthwave"] .footer-bottom {
+[data-theme="synthwave"] .footer-bottom,
+:root:has(input.theme-controller[value="synthwave"]:checked) .footer-bottom {
     background: var(--footer-bottom-bg);
     border-top: 2px solid var(--accent);
 }
 
-[data-theme="synthwave"] .footer-bottom p {
+[data-theme="synthwave"] .footer-bottom p,
+:root:has(input.theme-controller[value="synthwave"]:checked) .footer-bottom p {
     color: var(--footer-bottom-text);
 }
 
-[data-theme="synthwave"] .footer-bottom a {
+[data-theme="synthwave"] .footer-bottom a,
+:root:has(input.theme-controller[value="synthwave"]:checked) .footer-bottom a {
     color: var(--footer-bottom-link);
 }
 
-/* Bouton de langue en mode sombre : le drapeau reste l'image
-   de fond du bouton (LanguageSwitcher.jsx) ; le liseré bleu
-   ciel doux et le texte crème à ombre douce le rendent lisible
-   sur n'importe quel drapeau. */
-[data-theme="synthwave"] .footer-switchers .btn {
-    color: #fff4e3;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
-    box-shadow: 0 0 0 2px #8ec9f2;
-}
+/* Bouton de langue en mode sombre : RETIRÉ le 18 décembre 2026 —
+   le bouton n'utilise plus la classe daisyUI btn (LanguageSwitcher.jsx
+   utilise maintenant .lang-btn, plus bas, avec ses propres couleurs de
+   thème en clair comme en sombre), donc cette règle ne servait plus. */
 
 /* Bouton de thème en mode sombre : la lune en orange tendre
    (contraste 7,2:1 sur le fond du pied de page). Le soleil,
    en orange terracotta, ne s'affiche qu'en mode clair :
    inchangé. */
-[data-theme="synthwave"] .footer-switchers .swap-on {
+[data-theme="synthwave"] .footer-switchers .swap-on,
+:root:has(input.theme-controller[value="synthwave"]:checked)
+    .footer-switchers
+    .swap-on {
     fill: #f59a5c;
+}
+
+/* ============================================================
+   Correctifs du 18 décembre 2026 — vérification en ligne
+   (tous les contrastes sont calculés, pas estimés).
+   ============================================================ */
+
+/* Dégradé animé du nom dans l'en-tête (Header.jsx).
+   Même dégradé bleu → orange tendre que .gradient, mais en
+   background-image seulement (pas de raccourci background, qui
+   réinitialiserait background-clip et rendrait le nom invisible
+   avec bg-clip-text). Variante sombre : bleu ciel → pêche. */
+.name-gradient {
+    background-image: linear-gradient(
+        92deg,
+        #2470b3 0%,
+        #3d8bc9 42%,
+        #e06a26 100%
+    );
+}
+
+[data-theme="synthwave"] .name-gradient,
+:root:has(input.theme-controller[value="synthwave"]:checked) .name-gradient {
+    background-image: linear-gradient(
+        92deg,
+        #8ec9f2 0%,
+        #a8d4f5 42%,
+        #ffb27d 100%
+    );
+}
+
+/* Description des cartes Projets (ProjectCard.jsx) : avant,
+   text-gray-600 — en sombre, gris-brun terne sur brun sombre.
+   Maintenant, --muted du thème : 5,3:1 en clair, 8,1:1 en sombre. */
+.project-desc {
+    color: var(--muted);
+}
+
+/* Bouton de langue (LanguageSwitcher.jsx) : pastille au fond uni,
+   drapeau en petite image à côté du nom. Avant, le nom était écrit
+   en orange sur le drapeau en image de fond — presque illisible.
+   Couleurs reprises des cartes sociales, pour rester lisible sur le
+   fond du pied de page : en clair, encre #1e2e3e sur #fffdf9
+   (12,1:1) ; en sombre, crème #fff4e3 sur brun #372a20 (13,1:1). */
+.lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--social-border);
+    background: var(--social-card-bg);
+    color: var(--social-title);
+    font-family: "Public Sans", system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.lang-btn:hover {
+    border-color: var(--accent);
+}
+
+.lang-btn:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.lang-btn img {
+    width: 28px;
+    height: 20px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* Bouton du menu burger en mobile (BurgerMenu.jsx) : avant,
+   l'icône était toujours blanche (text-white) : invisible sur
+   fond clair, car le bouton est en position fixe et flotte
+   au-dessus de la page crème quand on fait défiler. Maintenant,
+   icône noire en clair (#1e2e3e) et crème en sombre (#f7ead9),
+   sur une pastille au fond du thème — visible aussi bien sur
+   l'en-tête bleu que sur la page, dans les deux modes. */
+.burger-btn {
+    color: #1e2e3e;
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 8px;
+    box-shadow: var(--shadow-soft);
+    line-height: 0;
+}
+
+[data-theme="synthwave"] .burger-btn,
+:root:has(input.theme-controller[value="synthwave"]:checked) .burger-btn {
+    color: #f7ead9;
+}
+
+/* Survol des liens de navigation (BurgerMenu.jsx, classe
+   .nav-link-hover sur les liens non actifs) : avant, le survol
+   mettait un fond orange à 25 % d'opacité — le fond devenait
+   pêche très clair en clair alors que le texte restait blanc,
+   et brun sombre en sombre alors que le texte restait sombre :
+   le libellé devenait presque invisible dans les deux modes.
+   Maintenant, fond d'accent plein et texte assorti dans chaque
+   thème : clair #b94a12 + blanc (5,2:1), sombre #f59a5c +
+   #2b1608 (7,9:1). Le bouton de la page active et le bouton
+   « CURRICULUM VITAE » ne changent pas. */
+.nav-link-hover:hover {
+    background-color: #b94a12;
+    color: #ffffff;
+}
+
+[data-theme="synthwave"] .nav-link-hover:hover,
+:root:has(input.theme-controller[value="synthwave"]:checked)
+    .nav-link-hover:hover {
+    background-color: #f59a5c;
+    color: #2b1608;
 }

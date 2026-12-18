@@ -1,34 +1,51 @@
-export default function ThemeSwitch() {
-    return (
-        <div>
-            {/* Label for the theme switch with aria-label for accessibility */}
-            <label className="swap swap-rotate" aria-label="Switch theme">
-                <input
-                    type="checkbox"
-                    className="theme-controller"
-                    value="synthwave" // Default theme value
-                />
+import { useTranslation } from "react-i18next";
+import flagFrance from "../images/Ensign_of_France.webp";
+import flagUK from "../images/Flag_of_the_United_Kingdom.webp";
 
-                {/* Sun Icon (Dark Theme) */}
-                <svg
-                    className="w-10 h-10 fill-complementary swap-off sm:w-12 sm:h-12"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true" // Decorative icon, not for accessibility
-                >
-                    <path d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z" />
-                </svg>
+const LanguageSwitcher = () => {
+    const { t, i18n } = useTranslation();
 
-                {/* Moon Icon (Light Theme) */}
-                <svg
-                    className="w-10 h-10 fill-white swap-on sm:w-12 sm:h-12"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true" // Decorative icon, not for accessibility
-                >
-                    <path d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.5,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z" />
-                </svg>
-            </label>
+    // Change the language based on user selection
+    const changeLanguage = (lng) => {
+        i18n.changeLanguage(lng);
+    };
+
+    // Render language button with flag and tooltip
+    //
+    // Correctif du 18 décembre 2026 (vérification en ligne) : avant,
+    // le nom de la langue (« Anglais ») était écrit en orange sur le
+    // drapeau en image de fond du bouton — presque illisible, en clair
+    // comme en sombre. Maintenant, le bouton est une pastille au fond
+    // uni (classe .lang-btn dans index.css, couleurs du thème : fond
+    // de carte et bordure dédiés, texte encre foncée en clair, crème
+    // en sombre) avec le drapeau en petite image à côté du nom.
+    // Le bouton n'utilise plus la classe daisyUI btn : la règle sombre
+    // [data-theme="synthwave"] .footer-switchers .btn de index.css,
+    // qui le visait, a été retirée (elle ne servait plus qu'à lui).
+    const renderButton = (lang, tooltip, imageUrl) => (
+        <div className="z-10 tooltip" data-tip={tooltip}>
+            <button
+                onClick={() => changeLanguage(lang)}
+                aria-label={tooltip} // Accessibility improvement for screen readers
+                className="lang-btn"
+            >
+                <img src={imageUrl} alt="" aria-hidden="true" />
+                {t(lang)} {/* Display the language name */}
+            </button>
         </div>
     );
-}
+
+    return (
+        <>
+            {/* Show French flag button if the current language is not French */}
+            {i18n.language !== "fr" &&
+                renderButton("fr", t("change-langue"), flagFrance)}
+
+            {/* Show English flag button if the current language is not English */}
+            {i18n.language !== "en" &&
+                renderButton("en", t("change-langue"), flagUK)}
+        </>
+    );
+};
+
+export default LanguageSwitcher;
