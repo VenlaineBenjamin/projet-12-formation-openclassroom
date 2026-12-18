@@ -28,6 +28,27 @@
     --shadow: 0 18px 44px rgba(180, 110, 60, 0.14);
     --shadow-soft: 0 8px 28px rgba(180, 110, 60, 0.1);
     --footer-bg: #fbeedd;
+
+    /* Liens « Retrouvez-moi sur » (maquette) : couleurs dédiées,
+       titre et sous-texte séparés — jamais de span parent atténué.
+       Fond des cartes : surface claire en clair, brun chaud en
+       sombre (voir --social-card-bg ci-dessous).
+       Contrastes sur fond de carte : titre 13,6:1, sous-texte 8,3:1,
+       icône 6,9:1. */
+    --social-card-bg: #fffdf9;
+    --social-border: #d3b28c;
+    --social-title: #1e2e3e;
+    --social-sub: #3a4f63;
+    --social-icon-bg: #c7e3f8;
+    --social-icon: #0d4a7a;
+    --social-arrow: #3a4f63;
+
+    /* Titre de la section (« Retrouvez-moi sur ») : token dédié,
+       apparié au fond chaud du pied de page (--footer-bg #fbeedd),
+       pas au fond des cartes. Contraste 13,1:1. Ne pas utiliser
+       --social-title ici : c'est la couleur du texte sur les
+       cartes, pas celle du titre sur le fond du pied de page. */
+    --social-heading: #1e2e3e;
 }
 
 /* Variante sombre chaude (brun, pas noir) — suit le thème daisyUI « synthwave » */
@@ -51,6 +72,33 @@
     --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.35);
     --footer-bg: #2b211a;
+
+    /* Liens « Retrouvez-moi sur » en sombre chaud : cartes brun
+       chaud #372a20 bien détachées du fond (#201914 / #2b211a),
+       pastilles pêche douce #ffd9b8 avec icônes brun foncé
+       (jamais d'icône noire sur fond sombre, jamais de bleu
+       ardoise froid). Contrastes calculés sur fond de carte :
+       titre 12,7:1, sous-texte et flèche 10,5:1, icône 8,9:1. */
+    --social-card-bg: #372a20;
+    --social-border: #8a6a4a;
+    --social-title: #fff4e3;
+    --social-sub: #f0ddc2;
+    --social-icon-bg: #ffd9b8;
+    --social-icon: #5c2a05;
+    --social-arrow: #f0ddc2;
+
+    /* Barre du bas en mode sombre : brun profond à bordure
+       orange, texte crème, lien orange clair (contrastes
+       calculés : texte 16,0:1, lien 10,8:1). En mode clair,
+       la barre garde ses classes Tailwind (bg-black,
+       text-gray-200, text-blue-500) : inchangée. */
+    --footer-bottom-bg: #160f0a;
+    --footer-bottom-text: #f7ead9;
+    --footer-bottom-link: #ffb27d;
+
+    /* Titre de la section sur le fond brun --footer-bg #2b211a.
+       Contraste 15,9:1. */
+    --social-heading: #fff4e3;
 }
 
 body {
@@ -192,4 +240,207 @@ header {
             transparent 65%
         ),
         linear-gradient(180deg, #2a2019 0%, #201914 74%);
+}
+
+/* ============================================================
+   Liens « Retrouvez-moi sur » (pied de page) — repris de la
+   maquette. Le titre et le sous-texte ont chacun leur couleur :
+   ne pas cibler .social span, qui atténuait aussi le titre
+   (c'était la cause des boutons peu lisibles).
+   ============================================================ */
+
+/* Pied de page de la mise en page (Home.jsx) — correctif du
+   18 décembre 2026 : il a une hauteur fixe (h-24 / xl:h-32) et
+   un fond dégradé ardoise foncé. C'est ce qui rendait le titre
+   invisible (bleu foncé sur bleu marine) et faisait déborder
+   les boutons. On le laisse grandir avec son contenu et on lui
+   donne le fond chaud du style (--footer-bg) ; sa bordure
+   orange du haut est conservée. Si Home.jsx est modifié un jour
+   (hauteur fixe et dégradé retirés là-bas), cette règle peut
+   être supprimée. */
+footer[class*="from-slate-800"] {
+    height: auto;
+    min-height: 6rem;
+    background: var(--footer-bg);
+}
+
+/* Conteneur du pied de page : fond chaud aussi, au cas où la
+   règle ci-dessus ne s'appliquerait plus (même couleur, donc
+   aucune couture visible quand les deux s'appliquent). */
+.footer-social {
+    background: var(--footer-bg);
+}
+
+.footer-social-inner {
+    max-width: 64rem; /* max-w-5xl, comme avant */
+    margin: 0 auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Titre à gauche, boutons langue/thème à droite, sur une ligne. */
+.footer-social-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-switchers {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-heading {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    /* Token dédié --social-heading, apparié au fond chaud du
+       pied de page : ne pas utiliser --social-title ici, c'est
+       la couleur du texte sur les cartes, pas sur le fond. */
+    color: var(--social-heading);
+    margin: 0;
+}
+
+/* Les trois cartes côte à côte, avec retour à la ligne propre
+   sur petit écran (elles s'étirent pour remplir la rangée). */
+.social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 1 240px;
+    min-height: 72px;
+    padding: 18px 22px;
+    background: var(--social-card-bg);
+    border: 1.5px solid var(--social-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    color: var(--social-title);
+    text-decoration: none;
+    transition:
+        border-color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.social:hover {
+    border-color: var(--accent-deep);
+    transform: translateY(-2px);
+}
+
+.social:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.social .ic {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--social-icon-bg);
+    color: var(--social-icon);
+}
+
+.social .ic svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+}
+
+.social .social-text {
+    display: block;
+    min-width: 0;
+}
+
+.social b {
+    display: block;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--social-title);
+}
+
+.social .social-sub {
+    display: block;
+    color: var(--social-sub);
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.social .arrow {
+    margin-left: auto;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--social-arrow);
+}
+
+/* Sur petit écran : version compacte des cartes — pastille +
+   nom seulement, le sous-texte est masqué (il reste lisible
+   dans l'infobulle et pour les lecteurs d'écran via title et
+   aria-label). Les cartes s'empilent alors proprement, sans
+   jamais déborder du pied de page. */
+@media (max-width: 640px) {
+    .social {
+        min-height: 56px;
+        padding: 10px 14px;
+        gap: 12px;
+    }
+
+    .social .social-sub {
+        display: none;
+    }
+}
+
+/* ============================================================
+   Pied de page en mode sombre — couleurs chaudes (troisième
+   correctif du 18 décembre 2026, repris de la maquette).
+   Ces règles ne s'appliquent qu'en mode sombre : le mode
+   clair est inchangé.
+   ============================================================ */
+
+/* Barre du bas : brun profond à bordure orange, texte crème,
+   lien orange clair. En mode clair, elle garde ses classes
+   Tailwind (bg-black, text-gray-200, text-blue-500). */
+[data-theme="synthwave"] .footer-bottom {
+    background: var(--footer-bottom-bg);
+    border-top: 2px solid var(--accent);
+}
+
+[data-theme="synthwave"] .footer-bottom p {
+    color: var(--footer-bottom-text);
+}
+
+[data-theme="synthwave"] .footer-bottom a {
+    color: var(--footer-bottom-link);
+}
+
+/* Bouton de langue en mode sombre : le drapeau reste l'image
+   de fond du bouton (LanguageSwitcher.jsx) ; le liseré bleu
+   ciel doux et le texte crème à ombre douce le rendent lisible
+   sur n'importe quel drapeau. */
+[data-theme="synthwave"] .footer-switchers .btn {
+    color: #fff4e3;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+    box-shadow: 0 0 0 2px #8ec9f2;
+}
+
+/* Bouton de thème en mode sombre : la lune en orange tendre
+   (contraste 7,2:1 sur le fond du pied de page). Le soleil,
+   en orange terracotta, ne s'affiche qu'en mode clair :
+   inchangé. */
+[data-theme="synthwave"] .footer-switchers .swap-on {
+    fill: #f59a5c;
 }
