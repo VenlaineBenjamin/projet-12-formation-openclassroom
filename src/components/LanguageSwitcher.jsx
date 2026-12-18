@@ -11,14 +11,25 @@ const LanguageSwitcher = () => {
     };
 
     // Render language button with flag and tooltip
+    //
+    // Correctif du 18 décembre 2026 (vérification en ligne) : avant,
+    // le nom de la langue (« Anglais ») était écrit en orange sur le
+    // drapeau en image de fond du bouton — presque illisible, en clair
+    // comme en sombre. Maintenant, le bouton est une pastille au fond
+    // uni (classe .lang-btn dans index.css, couleurs du thème : fond
+    // de carte et bordure dédiés, texte encre foncée en clair, crème
+    // en sombre) avec le drapeau en petite image à côté du nom.
+    // Le bouton n'utilise plus la classe daisyUI btn : la règle sombre
+    // [data-theme="synthwave"] .footer-switchers .btn de index.css,
+    // qui le visait, a été retirée (elle ne servait plus qu'à lui).
     const renderButton = (lang, tooltip, imageUrl) => (
         <div className="z-10 tooltip" data-tip={tooltip}>
             <button
                 onClick={() => changeLanguage(lang)}
                 aria-label={tooltip} // Accessibility improvement for screen readers
-                className="w-24 h-10 text-sm bg-center bg-cover xl:text-xl xl:btn-lg btn font-body text-complementary"
-                style={{ backgroundImage: `url(${imageUrl})` }}
+                className="lang-btn"
             >
+                <img src={imageUrl} alt="" aria-hidden="true" />
                 {t(lang)} {/* Display the language name */}
             </button>
         </div>
