@@ -1,11 +1,86 @@
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Raleway:wght@400;700&family=Roboto+Flex:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Style « Clair et chaleureux » — variables de la maquette
+   (mode clair par défaut, variante sombre chaude ci-dessous)
+   ============================================================ */
+:root {
+    color-scheme: light;
+    --bg: #fdf8f1;
+    --surface: #fffdf9;
+    --surface-2: #eaf4fc;
+    --ink: #2b3a4a;
+    --muted: #5a6c7d;
+    --line: #eee0cf;
+    --accent: #d95f1f;
+    --accent-ink: #ffffff;
+    --accent-deep: #b94a12;
+    --accent-soft: #f59a5c;
+    --blue: #2470b3;
+    --chip: #d9edfb;
+    --chip-ink: #1d4e79;
+    --peach: #ffe8d6;
+    --peach-ink: #8a3d10;
+    --shadow: 0 18px 44px rgba(180, 110, 60, 0.14);
+    --shadow-soft: 0 8px 28px rgba(180, 110, 60, 0.1);
+    --footer-bg: #fbeedd;
+}
+
+/* Variante sombre chaude (brun, pas noir) — suit le thème daisyUI « synthwave » */
+[data-theme="synthwave"] {
+    color-scheme: dark;
+    --bg: #201914;
+    --surface: #2b211a;
+    --surface-2: #372a20;
+    --ink: #f7ead9;
+    --muted: #cdb69f;
+    --line: #4a382a;
+    --accent: #f59a5c;
+    --accent-ink: #2b1608;
+    --accent-deep: #ffb27d;
+    --accent-soft: #f59a5c;
+    --blue: #8ec9f2;
+    --chip: #2c4258;
+    --chip-ink: #cfe8fb;
+    --peach: #453122;
+    --peach-ink: #ffd9b8;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --footer-bg: #2b211a;
+}
+
+body {
+    font-family: "Public Sans", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -0.01em;
+}
+
+/* Texte sélectionné : pêche clair, comme dans la maquette */
+::selection {
+    background: var(--peach);
+    color: var(--peach-ink);
+}
+
 .modal {
     z-index: 50; /* Ajustez ce niveau selon vos besoins */
+}
+
+/* Correctif du 16 décembre 2026 : quand la fenêtre du menu burger est
+   fermée, elle doit disparaître tout de suite (sinon on la voit encore
+   quelques secondes dans l'en-tête). NE PAS RETIRER cette règle. */
+dialog.modal:not([open]) {
+    display: none !important;
+    visibility: hidden !important;
 }
 
 header {
@@ -41,9 +116,25 @@ header {
         }
     }
 
+    /* Dégradé animé du nom (maquette : bleu → orange tendre).
+       En mode sombre, les mêmes couleurs en version claire. */
     .gradient {
-        background: linear-gradient(90deg, #c2410c, #eab308, #4ade80);
-        background-size: 200% 200%;
+        background: linear-gradient(
+            92deg,
+            #2470b3 0%,
+            #3d8bc9 42%,
+            #e06a26 100%
+        );
+        background-size: 300% 300%;
+    }
+
+    [data-theme="synthwave"] .gradient {
+        background: linear-gradient(
+            92deg,
+            #8ec9f2 0%,
+            #a8d4f5 42%,
+            #ffb27d 100%
+        );
     }
 
     .element-to-rotate {
@@ -69,7 +160,36 @@ header {
         background-position: 0% 50%;
     }
 }
-dialog.modal:not([open]) {
-    display: none !important;
-    visibility: hidden !important;
+
+/* Voile chaud en haut de page (maquette : --hero-wash).
+   Facultatif : à appliquer sur un conteneur si tu veux l'effet
+   de la maquette derrière l'en-tête ou l'accueil. */
+.hero-wash {
+    background:
+        radial-gradient(
+            560px 340px at 88% 8%,
+            rgba(245, 154, 92, 0.22),
+            transparent 65%
+        ),
+        radial-gradient(
+            640px 380px at 6% 0%,
+            rgba(147, 197, 240, 0.3),
+            transparent 65%
+        ),
+        linear-gradient(180deg, #eef6fd 0%, #fdf8f1 74%);
+}
+
+[data-theme="synthwave"] .hero-wash {
+    background:
+        radial-gradient(
+            560px 340px at 88% 8%,
+            rgba(245, 154, 92, 0.16),
+            transparent 65%
+        ),
+        radial-gradient(
+            640px 380px at 6% 0%,
+            rgba(90, 150, 205, 0.18),
+            transparent 65%
+        ),
+        linear-gradient(180deg, #2a2019 0%, #201914 74%);
 }

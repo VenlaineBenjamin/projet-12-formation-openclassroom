@@ -11,7 +11,7 @@ import {
     SiVite,
 } from "react-icons/si";
 
-export default function Skills() {
+export default function About() {
     // Extracting the translation function for multi-language support
     const { t } = useTranslation();
 
@@ -115,19 +115,24 @@ export default function Skills() {
                     {t("welcome-skills")}
                 </h2>
             </header>
-            <div className="flex flex-col items-center pt-4">
+            <div className="flex flex-col items-center gap-10 pt-4">
                 {categorizedSkills.map((category) => (
                     <article
                         key={category.category}
-                        className="w-full md:w-1/2 xl:w-1/3 "
+                        // CORRIGÉ (refonte « Clair et chaleureux », 18 déc. 2026) :
+                        // avant, chaque groupe faisait 1/3 de large sur écran
+                        // large (xl:w-1/3) : les tuiles étaient étroites et
+                        // il restait un grand vide à droite et en dessous.
+                        // Maintenant le groupe est large et centré.
+                        className="w-full max-w-4xl px-4"
                     >
                         {" "}
                         {/* Each skill category */}
-                        <h3 className="mx-4 my-4 text-lg font-semibold md:m-0 xl:text-2xl text-complementary">
+                        <h3 className="my-4 text-lg font-semibold xl:text-2xl text-complementary">
                             {t(category.category)}{" "}
                             {/* Displaying category name */}
                         </h3>
-                        <div className="flex flex-wrap justify-center gap-4 p-4 mx-4 rounded-lg md:m-0 bg-base-200 md:flex-row">
+                        <div className="flex flex-wrap justify-center gap-4 p-4 rounded-[28px] shadow-soft md:p-6 bg-base-200 md:flex-row">
                             {category.skills.map((skill) => (
                                 <div
                                     key={skill.name}
@@ -137,7 +142,10 @@ export default function Skills() {
                                 >
                                     <div
                                         key={skill.name}
-                                        className="flex flex-col items-center justify-center gap-2 p-2 text-5xl text-center text-white transition-transform transform border rounded-sm hover:translate-y-1 hover:scale-110"
+                                        // CORRIGÉ : tuiles plus grandes et
+                                        // de taille uniforme (min-w-28 et
+                                        // min-h-28), coins plus arrondis.
+                                        className="flex flex-col items-center justify-center gap-2 p-4 text-5xl text-center text-white transition-transform transform border min-w-28 min-h-28 rounded-2xl hover:translate-y-1 hover:scale-110"
                                         style={{
                                             backgroundColor: skill.color,
                                         }}

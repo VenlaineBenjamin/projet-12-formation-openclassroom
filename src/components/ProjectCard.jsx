@@ -24,15 +24,25 @@ export default function ProjectCard({
 
     return (
         <div
-            className="p-4 transition-transform transform rounded-lg shadow-lg cursor-pointer shadow-gray-400 hover:scale-105"
+            className="p-4 transition-transform transform rounded-[28px] shadow-soft cursor-pointer bg-base-100 hover:scale-105"
             onClick={onClick}
         >
             {/* Image Section */}
-            <img
-                src={imgSrc}
-                alt={imgAlt}
-                className="object-cover w-full rounded-t-lg pointer-events-none h-52"
-            />
+            {/* CORRIGÉ (refonte « Clair et chaleureux », 18 déc. 2026) :
+                avant, l'image était coupée au centre (object-cover, hauteur
+                fixe h-52) : sur la capture de Kasa, le logo en haut de
+                l'image disparaissait derrière le bord de la carte, surtout
+                avec le filtre « React » (2 cartes seulement, donc plus
+                larges). Maintenant la capture garde son haut (object-top)
+                dans un cadre 16/10 comme dans la maquette : le logo Kasa
+                reste visible. */}
+            <div className="overflow-hidden rounded-[22px] bg-[#eaf4fc]">
+                <img
+                    src={imgSrc}
+                    alt={imgAlt}
+                    className="object-cover object-top w-full pointer-events-none aspect-[16/10]"
+                />
+            </div>
 
             {/* Title */}
             <h3 className="mt-2 text-lg font-semibold">{title}</h3>
@@ -46,7 +56,7 @@ export default function ProjectCard({
                     <span
                         key={index}
                         className={`inline-flex items-center gap-1 ${getTechnologyColor(
-                            tech.name
+                            tech.name,
                         )} text-white text-xs font-semibold py-1 px-2 rounded-full shadow-sm`}
                     >
                         {tech.icon} {tech.name}
@@ -68,6 +78,6 @@ ProjectCard.propTypes = {
         PropTypes.shape({
             name: PropTypes.string.isRequired,
             icon: PropTypes.element.isRequired,
-        })
+        }),
     ).isRequired,
 };
