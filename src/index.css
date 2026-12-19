@@ -496,6 +496,57 @@ footer[class*="from-slate-800"] {
     color: var(--muted);
 }
 
+/* Aura arc-en-ciel autour des cartes Projets. */
+.aura {
+    position: relative;
+    isolation: isolate;
+    border-radius: 28px;
+}
+
+.aura::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -5px;
+    border-radius: 33px;
+    opacity: 0.75;
+    filter: blur(10px);
+    transition:
+        opacity 0.25s ease,
+        filter 0.25s ease;
+}
+
+.aura-rainbow::before {
+    background: conic-gradient(
+        from 180deg,
+        #ff6b6b,
+        #ffd93d,
+        #6bcb77,
+        #4d96ff,
+        #9d4edd,
+        #ff6b6b
+    );
+}
+
+.aura-button {
+    border-radius: 999px;
+}
+
+.aura-button::before {
+    border-radius: 999px;
+}
+
+.aura:hover::before {
+    opacity: 1;
+    filter: blur(12px);
+}
+
+.aura > .card,
+.aura > a {
+    height: 100%;
+    border-radius: inherit;
+}
+
 /* Bouton de langue (LanguageSwitcher.jsx) : pastille au fond uni,
    drapeau en petite image à côté du nom. Avant, le nom était écrit
    en orange sur le drapeau en image de fond — presque illisible.

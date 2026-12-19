@@ -28,14 +28,14 @@ export default function PdfDownloadButton({ className = "" }) {
     const widthClass = className ? className : "w-auto max-w-full";
 
     return (
-        <>
+        <div className={`aura aura-rainbow aura-button inline-flex ${widthClass}`}>
             <a
                 href={pdfCV}
                 download="cv-benjamin-verlaine"
                 aria-label={t("aria-btn-pdf")} // Accessible label for screen readers
                 aria-describedby="cv-description"
                 title={t("aria-btn-pdf")}
-                className={`inline-flex ${widthClass} items-center justify-center gap-2 px-4 py-2 text-xl font-medium text-center text-white uppercase transition-transform rounded-full btn bg-gradient-to-r from-orange-700 via-yellow-500 to-green-400 gradient element-to-rotate hover:scale-105 focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-black`}
+                className="inline-flex w-full items-center justify-center gap-2 px-4 py-2 text-xl font-medium text-center text-white uppercase transition-transform rounded-full btn bg-gradient-to-r from-orange-700 via-yellow-500 to-green-400 gradient element-to-rotate hover:scale-105 focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-black"
             >
                 <span id="cv-description" hidden>
                     Ce fichier est un Curriculum Vitae au format PDF. Taille
@@ -48,6 +48,6 @@ export default function PdfDownloadButton({ className = "" }) {
                     aria-hidden="true"
                 />
             </a>
-        </>
+        </div>
     );
 }

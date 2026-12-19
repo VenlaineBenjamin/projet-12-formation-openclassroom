@@ -43,53 +43,54 @@ export default function ProjectCard({
         technologyTextColors[tech] || "text-white";
 
     return (
-        <div
-            className="p-4 transition-transform transform rounded-[28px] shadow-soft cursor-pointer bg-base-100 hover:scale-105"
-            onClick={onClick}
-        >
-            {/* Image Section */}
-            {/* CORRIGÉ (refonte « Clair et chaleureux », 18 déc. 2026) :
-                avant, l'image était coupée au centre (object-cover, hauteur
-                fixe h-52) : sur la capture de Kasa, le logo en haut de
-                l'image disparaissait derrière le bord de la carte, surtout
-                avec le filtre « React » (2 cartes seulement, donc plus
-                larges). Maintenant la capture garde son haut (object-top)
-                dans un cadre 16/10 comme dans la maquette : le logo Kasa
-                reste visible. */}
-            <div className="overflow-hidden rounded-[22px] bg-[#eaf4fc]">
-                <img
-                    src={imgSrc}
-                    alt={imgAlt}
-                    className="object-cover object-top w-full pointer-events-none aspect-[16/10]"
-                />
-            </div>
+        <div className="aura aura-rainbow cursor-pointer" onClick={onClick}>
+            <div className="card bg-base-100 transition-transform hover:scale-105">
+                <div className="card-body p-4">
+                    {/* Image Section */}
+                    {/* CORRIGÉ (refonte « Clair et chaleureux », 18 déc. 2026) :
+                        avant, l'image était coupée au centre (object-cover, hauteur
+                        fixe h-52) : sur la capture de Kasa, le logo en haut de
+                        l'image disparaissait derrière le bord de la carte, surtout
+                        avec le filtre « React » (2 cartes seulement, donc plus
+                        larges). Maintenant la capture garde son haut (object-top)
+                        dans un cadre 16/10 comme dans la maquette : le logo Kasa
+                        reste visible. */}
+                    <div className="overflow-hidden rounded-[22px] bg-[#eaf4fc]">
+                        <img
+                            src={imgSrc}
+                            alt={imgAlt}
+                            className="object-cover object-top w-full pointer-events-none aspect-[16/10]"
+                        />
+                    </div>
 
-            {/* Title */}
-            <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+                    {/* Title */}
+                    <h3 className="mt-2 text-lg font-semibold">{title}</h3>
 
-            {/* Description.
-                Correctif du 18 décembre 2026 (vérification en ligne) :
-                en mode sombre, la description était en gris Tailwind
-                (text-gray-600), gris-brun terne sur brun sombre,
-                contraste faible. Maintenant, la classe .project-desc
-                (index.css) utilise la couleur --muted du thème :
-                5,3:1 en clair, 8,1:1 en sombre. */}
-            <p className="text-sm project-desc">{description}</p>
+                    {/* Description.
+                        Correctif du 18 décembre 2026 (vérification en ligne) :
+                        en mode sombre, la description était en gris Tailwind
+                        (text-gray-600), gris-brun terne sur brun sombre,
+                        contraste faible. Maintenant, la classe .project-desc
+                        (index.css) utilise la couleur --muted du thème :
+                        5,3:1 en clair, 8,1:1 en sombre. */}
+                    <p className="text-sm project-desc">{description}</p>
 
-            {/* Technologies */}
-            <div className="flex flex-wrap gap-2 mt-2">
-                {technologies.map((tech, index) => (
-                    <span
-                        key={index}
-                        className={`inline-flex items-center gap-1 ${getTechnologyColor(
-                            tech.name,
-                        )} ${getTechnologyTextColor(
-                            tech.name,
-                        )} text-xs font-semibold py-1 px-2 rounded-full shadow-sm`}
-                    >
-                        {tech.icon} {tech.name}
-                    </span>
-                ))}
+                    {/* Technologies */}
+                    <div className="flex flex-wrap gap-2 mt-2">
+                        {technologies.map((tech, index) => (
+                            <span
+                                key={index}
+                                className={`inline-flex items-center gap-1 ${getTechnologyColor(
+                                    tech.name,
+                                )} ${getTechnologyTextColor(
+                                    tech.name,
+                                )} text-xs font-semibold py-1 px-2 rounded-full shadow-sm`}
+                            >
+                                {tech.icon} {tech.name}
+                            </span>
+                        ))}
+                    </div>
+                </div>
             </div>
         </div>
     );
