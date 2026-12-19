@@ -580,3 +580,26 @@ footer[class*="from-slate-800"] {
     background-color: #f59a5c;
     color: #2b1608;
 }
+
+/* ============================================================
+   Correctif du 19 décembre 2026 — zone de texte du formulaire
+   de contact qui devenait un rond (bug repéré par Benjamin).
+   ============================================================ */
+
+/* Champ « Message » du formulaire de contact (Contact.jsx) : la
+   zone de texte est un <textarea> daisyUI (.textarea), dont le
+   rayon vient de --rounded-btn : 999 px (tailwind.config.js).
+   Sur un champ d'une seule ligne (nom, e-mail), ça fait une
+   jolie pilule ; sur une zone de texte qu'on agrandit à la
+   souris, ça fait un rond — c'était le gros cercle de la
+   capture. Maintenant, la zone de texte a des coins arrondis
+   normaux (16 px), ne se redimensionne plus que verticalement,
+   et garde une hauteur minimale. Aucune modification de
+   Contact.jsx n'est nécessaire : cette règle cible la zone de
+   texte du formulaire. Les champs nom et e-mail restent des
+   pilules : inchangés. */
+form .textarea {
+    border-radius: 16px;
+    resize: vertical;
+    min-height: 140px;
+}
