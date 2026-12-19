@@ -29,6 +29,11 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      // Le projet n'utilise pas le paquet « prop-types » et aucun
+      // composant ne valide ses props : la règle react/prop-types
+      // ne fait que du bruit (elle râlait sur la prop className
+      // de PdfDownloadButton). Coupée pour tout le projet.
+      'react/prop-types': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

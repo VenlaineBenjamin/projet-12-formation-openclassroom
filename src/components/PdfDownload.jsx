@@ -20,12 +20,6 @@ const pdfCV = "/Mon-nouveau-CV.pdf";
 //    bouton fait la même largeur que les autres ; dans l'en-tête, il
 //    garde w-auto max-w-full (correctif du 18 décembre : l'icône ne
 //    sort plus du bouton).
-// Le projet n'utilise pas le paquet « prop-types » (aucun autre composant
-// ne valide ses props) : on coupe juste cet avertissement ESLint pour
-// cette prop facultative, au lieu d'installer une dépendance pour une
-// seule chaîne de caractères. Ce n'est qu'un avertissement de l'éditeur :
-// le build (npm run build) ne lance pas ESLint, donc il ne bloquait rien.
-// eslint-disable-next-line react/prop-types
 export default function PdfDownloadButton({ className = "" }) {
     const { t } = useTranslation();
 
