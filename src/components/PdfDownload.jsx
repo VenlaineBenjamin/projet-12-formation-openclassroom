@@ -3,36 +3,49 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { GrDocumentPdf } from "react-icons/gr";
 
-// Les deux CV sont dans public/ : ils sont servis à la racine du
-// site, on les référence par leur URL, sans les importer (Vite ne
-// permet pas d'importer les fichiers du dossier public).
-// Le CV anglais doit aussi être copié dans public/ sous ce nom.
 const pdfCVFr = "/Mon-nouveau-CV.pdf";
 const pdfCVEn = "/cv-benjamin-dev-english-version.pdf";
 
 export default function PdfDownloadButton({ className = "" }) {
     const { t } = useTranslation();
     const [open, setOpen] = useState(false);
+    // Vrai quand la pop-up a été ouverte depuis le menu burger
+    // (mobile) : à la fermeture, on y revient (26 déc. 2026).
+    const [openedFromMenu, setOpenedFromMenu] = useState(false);
     const closeButtonRef = useRef(null);
+
+    // Ferme la pop-up. Si elle avait été ouverte depuis le menu
+    // burger (mobile), on rouvre le menu : on revient à la fenêtre
+    // précédente (26 décembre 2026, à la demande de Benjamin).
+    const closePopup = () => {
+        setOpen(false);
+        if (openedFromMenu) {
+            document.getElementById("my_modal_3")?.showModal();
+            setOpenedFromMenu(false);
+        }
+    };
+
+    // Ouvre la pop-up (voir correctif 5 ci-dessus : on ferme
+    // d'abord le menu burger s'il est ouvert, en retenant d'où
+    // on vient pour pouvoir y revenir à la fermeture).
+    const openPopup = () => {
+        const menu = document.getElementById("my_modal_3");
+        setOpenedFromMenu(!!menu?.open);
+        menu?.close();
+        setOpen(true);
+    };
 
     // Quand la pop-up s'ouvre : fermer avec Échap, et mettre le
     // focus sur le bouton « Fermer » pour les lecteurs d'écran.
     useEffect(() => {
         if (!open) return;
         const onKeyDown = (event) => {
-            if (event.key === "Escape") setOpen(false);
+            if (event.key === "Escape") closePopup();
         };
         document.addEventListener("keydown", onKeyDown);
         closeButtonRef.current?.focus();
         return () => document.removeEventListener("keydown", onKeyDown);
-    }, [open]);
-
-    // Ouvre la pop-up (voir correctif 5 ci-dessus : on ferme
-    // d'abord le menu burger s'il est ouvert).
-    const openPopup = () => {
-        document.getElementById("my_modal_3")?.close();
-        setOpen(true);
-    };
+    }, [open, openedFromMenu]);
 
     // Largeur : celle que l'appelant demande, sinon la largeur
     // automatique du 18 décembre (le bouton s'adapte à son contenu).
@@ -71,7 +84,7 @@ export default function PdfDownloadButton({ className = "" }) {
                         role="dialog"
                         aria-modal="true"
                         aria-label={t("cv-popup-title")}
-                        onClick={() => setOpen(false)}
+                        onClick={() => closePopup()}
                     >
                         <div
                             className="cv-modal-panel"
@@ -80,7 +93,7 @@ export default function PdfDownloadButton({ className = "" }) {
                             <button
                                 type="button"
                                 ref={closeButtonRef}
-                                onClick={() => setOpen(false)}
+                                onClick={() => closePopup()}
                                 aria-label={t("cv-popup-close")}
                                 className="cv-modal-close"
                             >
@@ -93,7 +106,7 @@ export default function PdfDownloadButton({ className = "" }) {
                                 href={pdfCVFr}
                                 download="CV-Benjamin-Verlaine-FR.pdf"
                                 className="cv-modal-option"
-                                onClick={() => setOpen(false)}
+                                onClick={() => closePopup()}
                             >
                                 <GrDocumentPdf
                                     className="cv-modal-option-icon"
@@ -109,7 +122,7 @@ export default function PdfDownloadButton({ className = "" }) {
                                 href={pdfCVEn}
                                 download="CV-Benjamin-Verlaine-EN.pdf"
                                 className="cv-modal-option"
-                                onClick={() => setOpen(false)}
+                                onClick={() => closePopup()}
                             >
                                 <GrDocumentPdf
                                     className="cv-modal-option-icon"

@@ -22,7 +22,7 @@ export default function About() {
     // illisible sur les tuiles claires (« JavaScript » blanc sur jaune
     // vif 1,3:1, « React » blanc sur bleu ciel clair 1,6:1). Chaque
     // compétence a maintenant sa couleur de texte (textColor) :
-    // encre très foncée #1e2e3e sur les tuiles claires, blanc sur les
+    // encre très foncée #1e2e3e sur les tuiles claires, blanc sur lesA
     // tuiles foncées. Contrastes calculés pour le nom (14 px, semi-gras) :
     // JavaScript 10,3:1, React 8,6:1, Tailwind CSS 5,7:1, HTML 5,2:1,
     // CSS 8,4:1, Sass 4,7:1, Redux 6,0:1, React Router 4,8:1,
@@ -37,6 +37,7 @@ export default function About() {
             skills: [
                 {
                     name: "HTML",
+                    tip: "skill-tip-html",
                     icon: <FaHtml5 />,
                     color: "#C2410C",
                     hoverColor: "#9A3412",
@@ -44,6 +45,7 @@ export default function About() {
                 },
                 {
                     name: "CSS",
+                    tip: "skill-tip-css",
                     icon: <FaCss3 />,
                     color: "#663399",
                     hoverColor: "#5C2F7A",
@@ -51,6 +53,7 @@ export default function About() {
                 },
                 {
                     name: "JavaScript",
+                    tip: "skill-tip-javascript",
                     icon: <FaJs />,
                     color: "#F7E025",
                     hoverColor: "#F6D700",
@@ -58,6 +61,7 @@ export default function About() {
                 },
                 {
                     name: "Sass",
+                    tip: "skill-tip-sass",
                     icon: <SiSass />,
                     color: "#B35770",
                     hoverColor: "#96435B",
@@ -65,6 +69,7 @@ export default function About() {
                 },
                 {
                     name: "Tailwind CSS",
+                    tip: "skill-tip-tailwind",
                     icon: <SiTailwindcss />,
                     color: "#06B6D4",
                     hoverColor: "#06A5C1",
@@ -77,6 +82,7 @@ export default function About() {
             skills: [
                 {
                     name: "React",
+                    tip: "skill-tip-react",
                     icon: <SiReact />,
                     color: "#66DBFB",
                     hoverColor: "#5FD3FF",
@@ -84,6 +90,7 @@ export default function About() {
                 },
                 {
                     name: "Redux",
+                    tip: "skill-tip-redux",
                     icon: <SiRedux />,
                     color: "#764ABC",
                     hoverColor: "#6A3DAB",
@@ -91,6 +98,7 @@ export default function About() {
                 },
                 {
                     name: "React Router",
+                    tip: "skill-tip-router",
                     icon: <SiReactrouter />,
                     color: "#6B7280",
                     hoverColor: "#5B5F6E",
@@ -98,6 +106,7 @@ export default function About() {
                 },
                 {
                     name: "Vite",
+                    tip: "skill-tip-vite",
                     icon: <SiVite />,
                     color: "#4F46E5",
                     hoverColor: "#4338CA",
@@ -110,6 +119,7 @@ export default function About() {
             skills: [
                 {
                     name: "Git",
+                    tip: "skill-tip-git",
                     icon: <FaGitAlt />,
                     color: "#D93A1E",
                     hoverColor: "#B93215",
@@ -117,6 +127,7 @@ export default function About() {
                 },
                 {
                     name: "GitHub",
+                    tip: "skill-tip-github",
                     icon: <SiGithub />,
                     color: "#181717",
                     hoverColor: "#111111",
@@ -124,6 +135,7 @@ export default function About() {
                 },
                 {
                     name: "Figma",
+                    tip: "skill-tip-figma",
                     icon: <SiFigma />,
                     color: "#D9381E",
                     hoverColor: "#B93215",
@@ -163,9 +175,9 @@ export default function About() {
                             {category.skills.map((skill) => (
                                 <div
                                     key={skill.name}
-                                    className="tooltip" // Tooltip for skill names
-                                    data-tip={skill.name}
-                                    aria-label={skill.name} // Adding aria-label for better accessibility
+                                    className="tooltip" // Tooltip : petite description de la compétence (26 déc. 2026)
+                                    data-tip={t(skill.tip)}
+                                    aria-label={`${skill.name} : ${t(skill.tip)}`} // Nom + description, pour les lecteurs d'écran
                                 >
                                     <div
                                         key={skill.name}

@@ -1,8 +1,17 @@
+import { useTranslation } from "react-i18next";
+
 export default function ThemeSwitch() {
+    const { t } = useTranslation();
     return (
-        <div>
+        // Infobulle au-dessus du bouton (26 décembre 2026, à la demande
+        // de Benjamin) : explique à quoi sert le bouton — basculer
+        // entre le mode clair et le mode sombre.
+        <div className="tooltip tooltip-top" data-tip={t("theme-switch-tip")}>
             {/* Label for the theme switch with aria-label for accessibility */}
-            <label className="swap swap-rotate" aria-label="Switch theme">
+            <label
+                className="swap swap-rotate"
+                aria-label={t("theme-switch-tip")}
+            >
                 <input
                     type="checkbox"
                     className="theme-controller"
