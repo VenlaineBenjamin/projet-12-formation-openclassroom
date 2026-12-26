@@ -864,3 +864,9 @@ form .textarea {
         transition-timing-function: ease;
     }
 }
+@media (hover: none), (max-width: 640px) {
+    .tooltip:before,
+    .tooltip:after {
+        display: none;
+    }
+}
