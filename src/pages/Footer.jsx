@@ -2,6 +2,11 @@ import { useTranslation } from "react-i18next";
 import { FaDev, FaGithubSquare, FaLinkedin } from "react-icons/fa";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import ThemeSwitch from "../components/ThemeSwitch";
+// Version du site (package.json) : affichée dans la barre du bas.
+// Le numéro suit le versionnage sémantique majeur.mineur.correctif
+// (voir VERSIONNEMENT.md) : on ne change que "version" dans
+// package.json, l'affichage suit automatiquement.
+import pkg from "../../package.json";
 
 export default function Footer() {
     const { t } = useTranslation();
@@ -92,7 +97,8 @@ export default function Footer() {
                         aria-label="Portfolio GitHub Repository"
                     >
                         {t("link-github")}
-                    </a>
+                    </a>{" "}
+                    <span className="text-gray-400">· v{pkg.version}</span>
                 </p>
             </div>
         </>
