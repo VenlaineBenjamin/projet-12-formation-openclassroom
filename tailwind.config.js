@@ -75,10 +75,7 @@ export default {
         },
     },
     daisyui: {
-        // On garde les noms de thèmes « corporate » (clair) et « synthwave »
-        // (sombre) : le bouton de bascule du site continue de marcher sans
-        // rien changer. Seules leurs couleurs deviennent chaudes.
-        darkTheme: "synthwave",
+        darkTheme: "corporate",
         themes: [
             {
                 corporate: {

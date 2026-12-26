@@ -1,7 +1,31 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 export default function ThemeSwitch() {
     const { t } = useTranslation();
+    // Minuteur qui retire la classe « theme-animating » après le
+    // basculement (voir transition-theme.css).
+    const themeTimerRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (themeTimerRef.current) {
+                window.clearTimeout(themeTimerRef.current);
+            }
+        };
+    }, []);
+
+    const handleThemeChange = () => {
+        const root = document.documentElement;
+        root.classList.add("theme-animating");
+        if (themeTimerRef.current) {
+            window.clearTimeout(themeTimerRef.current);
+        }
+        themeTimerRef.current = window.setTimeout(() => {
+            root.classList.remove("theme-animating");
+        }, 400);
+    };
+
     return (
         // Infobulle au-dessus du bouton (26 décembre 2026, à la demande
         // de Benjamin) : explique à quoi sert le bouton — basculer
@@ -16,6 +40,7 @@ export default function ThemeSwitch() {
                     type="checkbox"
                     className="theme-controller"
                     value="synthwave" // Default theme value
+                    onChange={handleThemeChange}
                 />
 
                 {/* Sun Icon (Dark Theme) */}
